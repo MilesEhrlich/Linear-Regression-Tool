@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Regression Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Linear Regression Calculator</h1>
+            <p>Upload data or enter points manually to see the linear fit</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-method-tabs">
+                    <button class="tab-button active" data-tab="manual">Manual Entry</button>
+                    <button class="tab-button" data-tab="file">File Upload</button>
+                    <button class="tab-button" data-tab="interactive">Interactive Plot</button>
+                </div>
+
+                <div class="tab-content active" id="manual-tab">
+                    <div class="input-group">
+                        <div class="points-header">
+                            <h3>Data Points</h3>
+                            <button id="add-point-btn" class="add-btn">
+                                <span class="btn-icon">+</span> Add Point
+                            </button>
+                        </div>
+                        <div id="points-container" class="points-container">
+                            <!-- Points will be dynamically added here -->
+                        </div>
+                        <div class="actions-row">
+                            <button id="calculate-btn" class="primary-btn">Calculate Linear Fit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="file-tab">
+                    <div class="input-group">
+                        <label for="file-input">Upload CSV file:</label>
+                        <div class="format-info">
+                            <strong>Format:</strong> x,y or x,y,xerr,yerr (one point per line)
+                        </div>
+                        <input type="file" id="file-input" accept=".csv,.txt">
+                        <div class="file-info" id="file-info"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="interactive-tab">
+                    <div class="input-group">
+                        <p>Click on the canvas below to add data points:</p>
+                        <canvas id="interactive-canvas"></canvas>
+                        <div class="canvas-controls">
+                            <button id="clear-canvas-btn" class="secondary-btn">Clear All Points</button>
+                            <button id="calculate-canvas-btn" class="primary-btn">Calculate Fit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" id="results-section" style="display: none;">
+                <h2>Linear Fit Parameters</h2>
+                <div class="parameters">
+                    <div class="param-card">
+                        <div class="param-label">Slope (m)</div>
+                        <div class="param-value" id="slope-value">-</div>
+                    </div>
+                    <div class="param-card">
+                        <div class="param-label">Y-Intercept (b)</div>
+                        <div class="param-value" id="intercept-value">-</div>
+                    </div>
+                    <div class="param-card">
+                        <div class="param-label">R²</div>
+                        <div class="param-value" id="r2-value">-</div>
+                    </div>
+                </div>
+                <div class="equation">
+                    <strong>Equation:</strong> <span id="equation-text">y = mx + b</span>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <canvas id="regression-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
